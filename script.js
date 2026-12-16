@@ -115,76 +115,98 @@ document.addEventListener('DOMContentLoaded', () => {
     const portfolioSection = document.getElementById('portfolio');
     const swiperWrapper = document.querySelector('.swiper-wrapper');
 
-    if (typeof Swiper === 'function') {
-        let portfolioLoaded = false;
-        let swiperInitialized = false;
+    if (portfolioSection) {
+        if (typeof Swiper === 'function') {
+            let portfolioLoaded = false;
+            let swiperInitialized = false;
 
-        const swiper = new Swiper('.mySwiper', {
-            loop: true,
-            observer: true,
-            observeParents: true,
-            touchStartPreventDefault: false,
-            navigation: {
-                nextEl: '.swiper-button-next',
-                prevEl: '.swiper-button-prev',
-            },
-            pagination: {
-                el: '.swiper-pagination',
-                clickable: true,
-            },
-            on: {
-                slideChange: function () {
-                    document.querySelectorAll('.swiper-slide.interactive').forEach(slide => {
-                        slide.classList.remove('interactive');
-                    });
+            const swiper = new Swiper('.mySwiper', {
+                loop: true,
+                observer: true,
+                observeParents: true,
+                touchStartPreventDefault: false,
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                on: {
+                    slideChange: function () {
+                        document.querySelectorAll('.swiper-slide.interactive').forEach(slide => {
+                            slide.classList.remove('interactive');
+                        });
 
-                    // Skip init-time slideChange so the first tour still waits for viewport entry
-                    if (!swiperInitialized) return;
-                    portfolioLoaded = true;
-                    syncActiveTourIframe(this.slides[this.activeIndex]);
-                }
-            }
-        });
-
-        swiperInitialized = true;
-
-        if ('IntersectionObserver' in window && portfolioSection) {
-            const observer = new IntersectionObserver((entries, obs) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting && !portfolioLoaded) {
+                        // Skip init-time slideChange so the first tour still waits for viewport entry
+                        if (!swiperInitialized) return;
                         portfolioLoaded = true;
-                        syncActiveTourIframe(swiper.slides[swiper.activeIndex]);
-                        obs.disconnect();
+                        syncActiveTourIframe(this.slides[this.activeIndex]);
                     }
-                });
-            }, { rootMargin: '300px 0px' });
+                }
+            });
 
-            observer.observe(portfolioSection);
+            swiperInitialized = true;
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting && !portfolioLoaded) {
+                            portfolioLoaded = true;
+                            syncActiveTourIframe(swiper.slides[swiper.activeIndex]);
+                            obs.disconnect();
+                        }
+                    });
+                }, { rootMargin: '300px 0px' });
+
+                observer.observe(portfolioSection);
+            } else {
+                portfolioLoaded = true;
+                syncActiveTourIframe(swiper.slides[swiper.activeIndex]);
+            }
         } else {
-            portfolioLoaded = true;
-            syncActiveTourIframe(swiper.slides[swiper.activeIndex]);
+            // Fallback when Swiper CDN fails or is blocked: load the first tour directly
+            syncActiveTourIframe(document.querySelector('.mySwiper .swiper-slide'));
         }
-    } else {
-        // Fallback when Swiper CDN fails or is blocked: load the first tour directly
-        syncActiveTourIframe(document.querySelector('.mySwiper .swiper-slide'));
+
+        if (swiperWrapper) {
+            swiperWrapper.addEventListener('click', (e) => {
+                const guard = e.target.closest('.tour-guard');
+                if (guard) {
+                    const slide = guard.closest('.swiper-slide');
+                    if (slide) slide.classList.add('interactive');
+                    return;
+                }
+
+                const lockBtn = e.target.closest('.tour-lock-btn');
+                if (lockBtn) {
+                    const slide = lockBtn.closest('.swiper-slide');
+                    if (slide) slide.classList.remove('interactive');
+                }
+            });
+        }
     }
 
-    if (swiperWrapper) {
-        swiperWrapper.addEventListener('click', (e) => {
-            const guard = e.target.closest('.tour-guard');
-            if (guard) {
-                const slide = guard.closest('.swiper-slide');
-                if (slide) slide.classList.add('interactive');
+    document.querySelectorAll('[data-cookie-settings]').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+            if (window.Cookiebot && typeof window.Cookiebot.renew === 'function') {
+                window.Cookiebot.renew();
                 return;
             }
-
-            const lockBtn = e.target.closest('.tour-lock-btn');
-            if (lockBtn) {
-                const slide = lockBtn.closest('.swiper-slide');
-                if (slide) slide.classList.remove('interactive');
+            const cookieStatus = document.querySelector('[data-cookie-status]');
+            if (cookieStatus) {
+                cookieStatus.style.display = 'block';
+                cookieStatus.textContent = 'Cookie settings dialog is unavailable (likely blocked by a browser setting or ad blocker). You can manage cookies in your browser settings.';
+                const cookiesSection = document.getElementById('cookies');
+                if (cookiesSection && typeof cookiesSection.scrollIntoView === 'function') {
+                    cookiesSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            } else {
+                window.location.href = 'privacy.html#cookies';
             }
         });
-    }
+    });
 });
 
 const form = document.getElementById('inquiry-form');

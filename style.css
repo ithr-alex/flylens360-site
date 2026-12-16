@@ -66,13 +66,15 @@ header {
     z-index: 1000; transition: var(--transition);
     display: flex; align-items: center;
 }
-header.scrolled { 
+header.scrolled,
+header.header-solid { 
     background: var(--bg-primary); 
     height: 120px;
     border-bottom: 1px solid var(--border); 
 }
 nav { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 25px; transition: var(--transition); }
-header.scrolled nav { gap: 10px; }
+header.scrolled nav,
+header.header-solid nav { gap: 10px; }
 
 .logo-img {
     height: 80px; width: auto; display: block;
@@ -80,19 +82,20 @@ header.scrolled nav { gap: 10px; }
     mix-blend-mode: multiply;
     transition: var(--transition);
 }
-header.scrolled .logo-img { height: 45px; }
+header.scrolled .logo-img,
+header.header-solid .logo-img { height: 45px; }
 [data-theme="dark"] .logo-img { 
     filter: invert(0) brightness(1); 
     mix-blend-mode: normal;
 }
 
 /* Keep unscrolled desktop header white over the dark hero video overlay in light mode */
-header:not(.scrolled) .logo-img {
+header:not(.scrolled):not(.header-solid) .logo-img {
     filter: none;
     mix-blend-mode: normal;
 }
-header:not(.scrolled) .nav-links a,
-header:not(.scrolled) .theme-toggle {
+header:not(.scrolled):not(.header-solid) .nav-links a,
+header:not(.scrolled):not(.header-solid) .theme-toggle {
     color: #ffffff;
 }
 
@@ -320,10 +323,99 @@ select option {
     background: var(--bg-primary);
     color: var(--text-main);
 }
+.form-privacy-note {
+    margin-top: 12px;
+    font-size: 0.8rem;
+    opacity: 0.72;
+}
+.form-privacy-note a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
 .form-status { margin-top: 15px; display: none; font-size: 0.9rem; }
 
+/* LEGAL PAGES */
+.legal-main {
+    padding-top: 160px;
+    padding-bottom: 100px;
+}
+.legal-content {
+    max-width: 780px;
+}
+.legal-meta {
+    margin-top: 14px;
+    font-size: 0.85rem;
+    opacity: 0.65;
+}
+.legal-section {
+    padding: 40px 0 0;
+    border-bottom: none;
+}
+.legal-section h2 {
+    font-size: clamp(1.35rem, 1.8vw + 0.75rem, 1.9rem);
+    margin-bottom: 14px;
+}
+.legal-section p + p,
+.legal-section p + ul {
+    margin-top: 12px;
+}
+.legal-section ul {
+    padding-left: 20px;
+    display: grid;
+    gap: 10px;
+}
+.legal-section li {
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    font-weight: 300;
+}
+.legal-section a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.legal-section code {
+    font-size: 0.9em;
+    padding: 1px 6px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+}
+.legal-actions {
+    margin-top: 8px;
+}
+.cookie-status {
+    margin-top: 14px;
+    display: none;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    opacity: 0.85;
+}
+.legal-back-link {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.95rem;
+}
+
 footer { padding: 40px 0; background: var(--bg-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); }
-.footer-container { display: flex; justify-content: space-between; align-items: center; }
+.footer-container { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.footer-links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.footer-links a,
+.footer-link-btn {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    color: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.footer-links a:hover,
+.footer-link-btn:hover {
+    opacity: 1;
+    color: var(--accent);
+}
 
 /* Touch-device 360-tour scroll guard */
 @media (max-width: 768px), (hover: none), (pointer: coarse) {
@@ -417,7 +509,7 @@ footer { padding: 40px 0; background: var(--bg-secondary); font-size: 0.8rem; bo
     html { scroll-padding-top: 70px; }
     section, #portfolio { padding: 60px 0; }
 
-    header, header.scrolled { 
+    header, header.scrolled, header.header-solid { 
         height: 70px; 
         background: var(--bg-primary);
         border-bottom: 1px solid var(--border);
@@ -440,7 +532,8 @@ footer { padding: 40px 0; background: var(--bg-secondary); font-size: 0.8rem; bo
         padding: 0; 
         position: relative;
     }
-    .logo-img, header.scrolled .logo-img { height: 34px; margin: 0; }
+    .logo-img, header.scrolled .logo-img, header.header-solid .logo-img { height: 34px; margin: 0; }
+    .legal-main { padding-top: 110px; padding-bottom: 60px; }
     
     .nav-links { 
         display: none; 
