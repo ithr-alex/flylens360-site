@@ -380,16 +380,6 @@ select option {
     background: var(--bg-secondary);
     border: 1px solid var(--border);
 }
-.legal-actions {
-    margin-top: 8px;
-}
-.cookie-status {
-    margin-top: 14px;
-    display: none;
-    font-size: 0.9rem;
-    color: var(--text-main);
-    opacity: 0.85;
-}
 .legal-back-link {
     display: inline-block;
     margin-top: 8px;
@@ -399,20 +389,13 @@ select option {
 footer { padding: 40px 0; background: var(--bg-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); }
 .footer-container { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 .footer-links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
-.footer-links a,
-.footer-link-btn {
+.footer-links a {
     font-size: 0.8rem;
     opacity: 0.8;
     color: inherit;
-    background: none;
-    border: none;
-    padding: 0;
-    font-family: inherit;
-    cursor: pointer;
     transition: var(--transition);
 }
-.footer-links a:hover,
-.footer-link-btn:hover {
+.footer-links a:hover {
     opacity: 1;
     color: var(--accent);
 }

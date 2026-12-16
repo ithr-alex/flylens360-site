@@ -187,26 +187,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
     }
-
-    document.querySelectorAll('[data-cookie-settings]').forEach(trigger => {
-        trigger.addEventListener('click', () => {
-            if (window.Cookiebot && typeof window.Cookiebot.renew === 'function') {
-                window.Cookiebot.renew();
-                return;
-            }
-            const cookieStatus = document.querySelector('[data-cookie-status]');
-            if (cookieStatus) {
-                cookieStatus.style.display = 'block';
-                cookieStatus.textContent = 'Cookie settings dialog is unavailable (likely blocked by a browser setting or ad blocker). You can manage cookies in your browser settings.';
-                const cookiesSection = document.getElementById('cookies');
-                if (cookiesSection && typeof cookiesSection.scrollIntoView === 'function') {
-                    cookiesSection.scrollIntoView({ behavior: 'smooth' });
-                }
-            } else {
-                window.location.href = 'privacy.html#cookies';
-            }
-        });
-    });
 });
 
 const form = document.getElementById('inquiry-form');
