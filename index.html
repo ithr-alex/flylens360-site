@@ -5,11 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#000000" id="theme-color-meta">
 
-    <!-- kill white flash -->
+    <!-- Apply saved light theme before first paint -->
     <script>
-      if (localStorage.getItem('theme') === 'light') {
-        document.documentElement.removeAttribute('data-theme');
-        document.getElementById('theme-color-meta').setAttribute('content', '#F9F7F4');
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.removeAttribute('data-theme');
+          document.getElementById('theme-color-meta').setAttribute('content', '#F9F7F4');
+        }
+      } catch (err) {
+        /* Storage unavailable; keep dark default. */
       }
     </script>
 
@@ -40,6 +44,7 @@
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Flylens360 — Aerial Photography and 360° Virtual Tours in Cyprus">
 
     <!-- Twitter / X and Telegram -->
     <meta name="twitter:card" content="summary_large_image">
@@ -57,7 +62,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     
     <!-- STYLES -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css" integrity="sha384-gAPqlBuTCdtVcYt9ocMOYWrnBZ4XSL6q+4eXqwNycOr4iFczhNKtnYhF3NEXJM51" crossorigin="anonymous">
     <link rel="stylesheet" href="style.css">
 
     <!-- STRUCTURED DATA (Schema.org JSON-LD) -->
@@ -101,7 +106,7 @@
             "itemOffered": {
               "@type": "Service",
               "name": "360° Virtual Tours",
-              "description": "Immersive interactive walkthroughs providing complete spatial understanding for real estate, hospitality, and exhibitions."
+              "description": "Interactive 360° walkthroughs providing complete spatial understanding for real estate, hospitality, and exhibitions."
             }
           },
           {
@@ -117,27 +122,26 @@
     }
     </script>
 </head>
-<body data-theme="dark">
+<body>
 
     <header id="header">
         <div class="container header-container">
             <nav aria-label="Main Navigation">
                 <a href="#" aria-label="Flylens360 Home">
-                    <img src="new_flylens.png" alt="Flylens360 — Architectural Photography & 360° Virtual Tours" class="logo-img">
+                    <img src="new_flylens.png" alt="Flylens360 — Architectural Photography & 360° Virtual Tours" class="logo-img" width="1510" height="362">
                 </a>
-                <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+                <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu" aria-controls="nav-links" aria-expanded="false">☰</button>
                 <div class="nav-links" id="nav-links">
                     <a href="#services">Expertise</a>
                     <a href="#portfolio">Portfolio</a>
                     <a href="#contact">Contact</a>
-                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Color Theme">☼</button>
+                    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="true">☼</button>
                 </div>
             </nav>
         </div>
     </header>
 
     <main>
-        <!-- 1. INTRO BLOCK -->
         <section class="intro-text">
             <video class="intro-video" autoplay loop muted playsinline preload="metadata" poster="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=2070&auto=format&fit=crop">
                 <source src="video.mp4" type="video/mp4">
@@ -146,21 +150,20 @@
 
             <div class="container">
                 <span class="label">Architecture in focus</span>
-                <h1 class="fluid-h1">Capturing the soul of spaces.</h1>
-                <p class="intro-subtitle">Premium architectural photography, aerial production, and immersive 360° virtual tours for properties that demand excellence.</p>
+                <h1 class="fluid-h1">Architectural Photography &amp; 360° Virtual Tours</h1>
+                <p class="intro-subtitle">Architectural stills, 4K/8K aerial production, and interactive 360° walkthroughs for real estate, hospitality, and developers in Cyprus.</p>
                 <a href="#contact" class="btn btn-primary">Book a Shoot</a>
             </div>
         </section>
 
-        <!-- 2. EXPERTISE (SERVICES) -->
         <section id="services">
             <div class="container">
                 <span class="label">Expertise</span>
-                <h2 class="fluid-h2">Disciplined Visual Solutions</h2>
+                <h2 class="fluid-h2">Visual Production Services</h2>
                 
                 <div class="services-list">
                     <article class="service-item">
-                        <div class="service-num">01</div>
+                        <div class="service-num" aria-hidden="true">01</div>
                         <div class="service-content">
                             <h3>Architectural Photography</h3>
                             <p class="service-desc">Stills focused on spatial geometry, natural light balance, and precise perspective correction.</p>
@@ -169,16 +172,16 @@
                     </article>
 
                     <article class="service-item">
-                        <div class="service-num">02</div>
+                        <div class="service-num" aria-hidden="true">02</div>
                         <div class="service-content">
                             <h3>360° Virtual Tours</h3>
-                            <p class="service-desc">Immersive Matterport-style walkthroughs providing complete spatial understanding for buyers.</p>
+                            <p class="service-desc">Interactive 360° walkthroughs that give buyers and guests full spatial context before visiting.</p>
                         </div>
                         <div class="service-meta">Hospitality / Real Estate</div>
                     </article>
 
                     <article class="service-item">
-                        <div class="service-num">03</div>
+                        <div class="service-num" aria-hidden="true">03</div>
                         <div class="service-content">
                             <h3>Aerial Production</h3>
                             <p class="service-desc">Drone cinematography capturing property context and architectural scale from unique perspectives.</p>
@@ -189,7 +192,6 @@
             </div>
         </section>
 
-        <!-- 3. PORTFOLIO -->
         <section id="portfolio">
             <div class="container portfolio-header">
                 <span class="label">Showcase</span>
@@ -203,9 +205,9 @@
                                 title="360° Virtual Tour — Architectural Property Showcase 1" 
                                 allow="accelerometer; gyroscope; xr-spatial-tracking; fullscreen" 
                                 allowfullscreen></iframe>
-                        <div class="tour-guard">
+                        <button type="button" class="tour-guard" aria-label="Explore 360° virtual tour">
                             <span class="tour-activate-btn"><span class="tour-icon">360°</span> Tap to Explore Tour</span>
-                        </div>
+                        </button>
                         <button type="button" class="tour-lock-btn" aria-label="Exit 360 tour">✕ Lock Scroll</button>
                     </div>
                     <div class="swiper-slide">
@@ -213,9 +215,9 @@
                                 title="360° Virtual Tour — Interactive Interior Walkthrough 2" 
                                 allow="accelerometer; gyroscope; xr-spatial-tracking; fullscreen" 
                                 allowfullscreen></iframe>
-                        <div class="tour-guard">
+                        <button type="button" class="tour-guard" aria-label="Explore 360° virtual tour">
                             <span class="tour-activate-btn"><span class="tour-icon">360°</span> Tap to Explore Tour</span>
-                        </div>
+                        </button>
                         <button type="button" class="tour-lock-btn" aria-label="Exit 360 tour">✕ Lock Scroll</button>
                     </div>
                     <div class="swiper-slide">
@@ -223,9 +225,9 @@
                                 title="360° Virtual Tour — Commercial & Exhibition Space 3" 
                                 allow="accelerometer; gyroscope; xr-spatial-tracking; fullscreen" 
                                 allowfullscreen></iframe>
-                        <div class="tour-guard">
+                        <button type="button" class="tour-guard" aria-label="Explore 360° virtual tour">
                             <span class="tour-activate-btn"><span class="tour-icon">360°</span> Tap to Explore Tour</span>
-                        </div>
+                        </button>
                         <button type="button" class="tour-lock-btn" aria-label="Exit 360 tour">✕ Lock Scroll</button>
                     </div>
                     <div class="swiper-slide">
@@ -233,9 +235,9 @@
                                 title="360° Virtual Tour — Luxury Villa & Real Estate 4" 
                                 allow="accelerometer; gyroscope; xr-spatial-tracking; fullscreen" 
                                 allowfullscreen></iframe>
-                        <div class="tour-guard">
+                        <button type="button" class="tour-guard" aria-label="Explore 360° virtual tour">
                             <span class="tour-activate-btn"><span class="tour-icon">360°</span> Tap to Explore Tour</span>
-                        </div>
+                        </button>
                         <button type="button" class="tour-lock-btn" aria-label="Exit 360 tour">✕ Lock Scroll</button>
                     </div>
                     <div class="swiper-slide">
@@ -243,9 +245,9 @@
                                 title="360° Virtual Tour — Architectural Showcase 5" 
                                 allow="accelerometer; gyroscope; xr-spatial-tracking; fullscreen" 
                                 allowfullscreen></iframe>
-                        <div class="tour-guard">
+                        <button type="button" class="tour-guard" aria-label="Explore 360° virtual tour">
                             <span class="tour-activate-btn"><span class="tour-icon">360°</span> Tap to Explore Tour</span>
-                        </div>
+                        </button>
                         <button type="button" class="tour-lock-btn" aria-label="Exit 360 tour">✕ Lock Scroll</button>
                     </div>
                 </div>
@@ -253,9 +255,20 @@
                 <div class="swiper-button-prev"></div>
                 <div class="swiper-pagination"></div>
             </div>
+            <noscript>
+                <div class="container tour-noscript">
+                    <p>JavaScript is disabled. Open our recent 360° virtual tours directly:</p>
+                    <ul>
+                        <li><a href="https://kuula.co/share/collection/7KXyb?logo=1&info=0&logosize=100&fs=1&vr=1&initload=0&thumbs=1" target="_blank" rel="noopener noreferrer">360° Virtual Tour — Architectural Property Showcase 1</a></li>
+                        <li><a href="https://realsee.ai/Ae44Xdwp" target="_blank" rel="noopener noreferrer">360° Virtual Tour — Interactive Interior Walkthrough 2</a></li>
+                        <li><a href="https://kuula.co/share/collection/7ZKFM?logo=1&info=0&logosize=100&fs=1&vr=1&initload=0&thumbs=1" target="_blank" rel="noopener noreferrer">360° Virtual Tour — Commercial &amp; Exhibition Space 3</a></li>
+                        <li><a href="https://kuula.co/share/collection/7bM92?phone=0&logo=1&info=0&logosize=100&fs=1&vr=1&initload=0&thumbs=1" target="_blank" rel="noopener noreferrer">360° Virtual Tour — Luxury Villa &amp; Real Estate 4</a></li>
+                        <li><a href="https://kuula.co/share/collection/7ZMYl?logo=1&info=0&logosize=100&fs=1&vr=1&initload=0&thumbs=1" target="_blank" rel="noopener noreferrer">360° Virtual Tour — Architectural Showcase 5</a></li>
+                    </ul>
+                </div>
+            </noscript>
         </section>
 
-        <!-- 4. CONTACT SECTION -->
         <section id="contact">
             <div class="container grid-2">
                 <div>
@@ -272,17 +285,21 @@
                 </div>
                 <form action="https://formspree.io/f/mrerwvrk" method="POST" id="inquiry-form">
                     <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-                    <input type="text" name="name" placeholder="Full Name" aria-label="Full Name" required>
-                    <input type="email" name="email" placeholder="Email Address" aria-label="Email Address" required>
-                    <select name="service" aria-label="Service of Interest" required>
-                        <option value="" disabled selected>Service of Interest</option>
-                        <option value="photo">Architectural & Aerial Photography</option>
+                    <label class="form-label" for="inquiry-name">Full Name</label>
+                    <input type="text" id="inquiry-name" name="name" placeholder="Full Name" required>
+                    <label class="form-label" for="inquiry-email">Email Address</label>
+                    <input type="email" id="inquiry-email" name="email" placeholder="Email Address" required>
+                    <label class="form-label" for="inquiry-service">Service of Interest</label>
+                    <select id="inquiry-service" name="service" required>
+                        <option value="" disabled selected>Select a service</option>
+                        <option value="photo">Architectural &amp; Aerial Photography</option>
                         <option value="tour">360° Virtual Tour</option>
                         <option value="both">Photography + 360° Virtual Tour</option>
                     </select>
-                    <textarea name="message" placeholder="Property details or project description..." aria-label="Property details or project description"></textarea>
+                    <label class="form-label" for="inquiry-message">Project Details</label>
+                    <textarea id="inquiry-message" name="message" placeholder="Property details or project description..."></textarea>
                     <button type="submit" id="submit-btn" class="btn btn-primary btn-full">Submit Inquiry</button>
-                    <p id="form-status" class="form-status" role="status"></p>
+                    <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
                 </form>
             </div>
         </section>
@@ -294,7 +311,7 @@
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js" integrity="sha384-2UI1PfnXFjVMQ7/ZDEF70CR943oH3v6uZrFQGGqJYlvhh4g6z6uVktxYbOlAczav" crossorigin="anonymous" defer></script>
     <script src="script.js" defer></script>
 </body>
 </html>
